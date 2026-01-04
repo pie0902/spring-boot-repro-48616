@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.1' // 안정적인 최신 버전으로 변경
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.ji'
+version = '0.0.1-SNAPSHOT'
+description = 'spring-boot-issue-reproduction-jetty-cookie'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. webmvc -> web으로 변경 (이게 더 표준적임)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. 문제의 핵심인 Jetty Client (버전 명시하면 더 확실함)
+    implementation 'org.eclipse.jetty:jetty-client:12.0.12'
+
+    // 3. 테스트 필수 의존성
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // 4. JUnit 런처 (최신에선 필수)
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
